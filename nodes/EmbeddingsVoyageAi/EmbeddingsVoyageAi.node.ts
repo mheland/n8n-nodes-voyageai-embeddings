@@ -7,8 +7,14 @@ const modelParameter: INodeProperties = {
 	type: "options",
 	description: "The model to generate embeddings with",
 	options: [
-		{ name: "voyage-3", value: "voyage-3" },
+		{ name: "voyage-4-large", value: "voyage-4-large" },
+		{ name: "voyage-4", value: "voyage-4" },
+		{ name: "voyage-4-lite", value: "voyage-4-lite" },
+		{ name: "voyage-4-nano", value: "voyage-4-nano" },
+		{ name: "voyage-3.5", value: "voyage-3.5" },
+		{ name: "voyage-3.5-lite", value: "voyage-3.5-lite" },
 		{ name: "voyage-3-large", value: "voyage-3-large" },
+		{ name: "voyage-3", value: "voyage-3" },
 		{ name: "voyage-3-lite", value: "voyage-3-lite" },
 		{ name: "voyage-code-2", value: "voyage-code-2" },
 		{ name: "voyage-code-3", value: "voyage-code-3" },
@@ -16,7 +22,7 @@ const modelParameter: INodeProperties = {
 		{ name: "voyage-law-2", value: "voyage-law-2" },
 		{ name: "voyage-multilingual-2", value: "voyage-multilingual-2" },
 	],
-	default: "voyage-3",
+	default: "voyage-4", // Update default to the new standard model
 	routing: {
 		send: {
 			type: "body",
@@ -96,7 +102,7 @@ export class EmbeddingsVoyageAi implements INodeType {
 							{ name: "1024", value: 1024 },
 							{ name: "2048", value: 2048 },
 						],
-						default: 256,
+						default: 1024,
 						description: "Number of dimensions for the embeddings (only supported by some models)",
 					},
 					{
